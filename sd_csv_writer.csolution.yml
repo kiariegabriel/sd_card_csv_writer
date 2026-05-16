@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Open-CMSIS-Pack/devtools/tools/projmgr/2.12.0/tools/projmgr/schemas/csolution.schema.json
+solution:
+  created-for: CMSIS-Toolbox@2.12.0
+  cdefault:
+
+  # List of tested compilers that can be selected
+  select-compiler:
+    - compiler: GCC
+
+  # Select used compiler
+  compiler: GCC
+
+  packs:
+    - pack: AlifSemiconductor::Ensemble@2.1.0
+    - pack: AlifSemiconductor::ThreadX@2.0.0
+    - pack: ARM::CMSIS@6.1.0
+    - pack: ARM::CMSIS-Compiler@2.1.0
+
+  target-types:
+    - type: DevKit-E7-HE
+      device: Alif Semiconductor::AE722F80F55D5LS:M55_HE
+      board: Alif Semiconductor::DevKit-E7
+      variables:
+        - BoardLayer: $SolutionDir()$/board/devkit-e7/board.clayer.yml
+      target-set:
+        - set:
+          images:
+            - project-context: csv_writer.release
+
+    - type: DevKit-E7-HP
+      device: Alif Semiconductor::AE722F80F55D5LS:M55_HP
+      board: Alif Semiconductor::DevKit-E7
+      variables:
+        - BoardLayer: $SolutionDir()$/board/devkit-e7/board.clayer.yml
+      target-set:
+        - set:
+          images:
+            - project-context: csv_writer.release
+
+    - type: DevKit-E1C-HE
+      device: Alif Semiconductor::AE1C1F4051920PH0:M55_HE
+      board: Alif Semiconductor::DevKit-E1C
+      variables:
+        - BoardLayer: $SolutionDir()$/board/devkit-e1c/board.clayer.yml
+      target-set:
+        - set:
+          images:
+            - project-context: csv_writer.debug
+
+    - type: DevKit-E8-HE
+      device: Alif Semiconductor::AE822FA0E5597LS0:M55_HE
+      board: Alif Semiconductor::DevKit-E8
+      variables:
+        - BoardLayer: $SolutionDir()$/board/devkit-e8/board.clayer.yml
+      target-set:
+        - set:
+          images:
+            - project-context: csv_writer.debug
+
+    - type: DevKit-E8-HP
+      device: Alif Semiconductor::AE822FA0E5597LS0:M55_HP
+      board: Alif Semiconductor::DevKit-E8
+      variables:
+        - BoardLayer: $SolutionDir()$/board/devkit-e8/board.clayer.yml
+      target-set:
+        - set:
+          images:
+            - project-context: csv_writer.release
+
+  build-types:
+    - type: debug
+      optimize: none
+      debug: on
+      define:
+        - _DEBUG
+    - type: release
+      optimize: speed
+      debug: on
+
+  define:
+    - UNICODE
+    - _UNICODE
+
+  projects:
+    - project: csv_writer/csv_writer.cproject.yml
